@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>DevOps practice app</title>
+  </head>
+  <body>
+    <h1>DevOps practice app</h1>
+    <p>Это простое приложение для тренировки деплоя на Linux.</p>
+
+    <button id="check">Проверить /api/health</button>
+    <pre id="out"></pre>
+
+    <script>
+      const btn = document.getElementById("check");
+      const out = document.getElementById("out");
+
+      btn.addEventListener("click", async () => {
+        try {
+          const res = await fetch("/api/health");
+          const data = await res.json();
+          out.textContent = JSON.stringify(data, null, 2);
+        } catch (e) {
+          out.textContent = "Ошибка запроса: " + e;
+        }
+      });
+    </script>
+  </body>
+</html>
